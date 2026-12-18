@@ -6,9 +6,9 @@ import { articles, getArticleBySlug } from "@/content/articles";
 import { pageMeta } from "@/lib/seo";
 
 /**
- * The newsletter is its own world: /newsletter and /newsletter/<slug> sit
- * outside the (site) group, so they share the bare layout in
- * app/newsletter/layout.tsx and carry no site header, CTA or footer. Each
+ * Individual newsletter articles sit outside the (site) group and share the
+ * bare layout in app/newsletter/layout.tsx. The /newsletter archive itself
+ * lives inside the (site) group and retains the normal site chrome. Each
  * article reproduces the design of its source PDF rather than the marketing
  * theme.
  */
