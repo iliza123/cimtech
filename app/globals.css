@@ -1,0 +1,446 @@
+@import "tailwindcss";
+
+:root {
+  --bg-deep: #070d16;
+  --bg-elevated: #101826;
+  --signal: #2bbf52;
+  --signal-dim: #1f8f3d;
+  --signal-rgb: 43, 191, 82;
+  --hero-navy: #070d16;
+  --ink: #f4f7f2;
+  --meta: #9aaba2;
+  --ghost-border: rgba(255, 255, 255, 0.18);
+  --overlay: rgba(4, 22, 18, 0.72);
+  --background: var(--bg-deep);
+  --foreground: var(--ink);
+  --signal-shadow: 0 12px 36px rgba(43, 191, 82, 0.28);
+  --signal-shadow-hover: 0 14px 40px rgba(31, 143, 61, 0.3);
+  --luxury-cream: #e8eee6;
+  --luxury-mist: rgba(232, 238, 230, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-bg-deep: var(--bg-deep);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-signal: var(--signal);
+  --color-signal-dim: var(--signal-dim);
+  --color-ink: var(--ink);
+  --color-meta: var(--meta);
+  --color-ghost-border: var(--ghost-border);
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-ibm-plex-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background: var(--bg-deep);
+  color: var(--ink);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-fast,
+  .animate-marquee-luxury {
+    animation: none;
+  }
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--bg-deep);
+}
+
+.hairline {
+  border-color: var(--ghost-border);
+}
+
+/* Primary CTA — same luxury gradient everywhere */
+.btn-signal,
+.btn-luxury-primary {
+  background: linear-gradient(105deg, #1f8f3d 0%, #2bbf52 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 12px 32px rgba(43, 191, 82, 0.22);
+  transition:
+    background 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    color 0.4s ease,
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-signal:hover,
+.btn-luxury-primary:hover {
+  background: transparent;
+  border-color: var(--signal);
+  color: var(--signal);
+  box-shadow: none;
+  transform: translateY(-1px);
+}
+
+/* Secondary CTA — frosted fill (no backdrop-filter: ancestor opacity/
+   transform animations disable it until they finish, so it pops in late). */
+.btn-luxury-ghost {
+  background: rgba(7, 13, 22, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    background 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s ease,
+    color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-luxury-ghost:hover {
+  background: linear-gradient(105deg, #1f8f3d 0%, #2bbf52 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 12px 32px rgba(43, 191, 82, 0.22);
+  transform: translateY(-1px);
+}
+
+/* Cinematic hero atmosphere — shared / default wash */
+.hero-overlay-luxury {
+  background:
+    linear-gradient(
+      105deg,
+      rgba(5, 12, 10, 0.55) 0%,
+      rgba(7, 14, 16, 0.32) 32%,
+      rgba(8, 12, 20, 0.12) 58%,
+      rgba(8, 12, 22, 0.04) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 12, 10, 0.4) 0%,
+      transparent 26%,
+      transparent 55%,
+      rgba(5, 12, 10, 0.78) 100%
+    ),
+    radial-gradient(
+      ellipse 48% 60% at 16% 44%,
+      rgba(43, 191, 82, 0.08) 0%,
+      transparent 70%
+    );
+}
+
+/* Homepage-only: left read wash — keeps the right of the photo clear */
+.hero-overlay-home {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 12, 10, 0.72) 0%,
+      rgba(7, 14, 16, 0.48) 22%,
+      rgba(8, 12, 20, 0.18) 42%,
+      rgba(8, 12, 22, 0.04) 58%,
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 12, 10, 0.2) 0%,
+      transparent 22%,
+      transparent 68%,
+      rgba(5, 12, 10, 0.4) 100%
+    );
+}
+
+/* Soft content panel behind homepage hero copy only (optional; unused when copy is transparent) */
+.hero-copy-panel {
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    linear-gradient(
+      160deg,
+      rgba(7, 13, 22, 0.88) 0%,
+      rgba(7, 13, 22, 0.72) 55%,
+      rgba(7, 13, 22, 0.62) 100%
+    );
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@media (max-width: 639px) {
+  .hero-copy-panel {
+    border-radius: 1rem;
+  }
+}
+
+/* Right-weighted read panel — keeps the left of the photo clear */
+.hero-overlay-luxury-right {
+  background:
+    linear-gradient(
+      255deg,
+      rgba(5, 12, 10, 0.88) 0%,
+      rgba(7, 14, 16, 0.72) 28%,
+      rgba(8, 12, 20, 0.28) 58%,
+      rgba(8, 12, 22, 0.04) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 12, 10, 0.4) 0%,
+      transparent 24%,
+      transparent 58%,
+      rgba(5, 12, 10, 0.78) 100%
+    ),
+    radial-gradient(
+      ellipse 46% 58% at 86% 46%,
+      rgba(43, 191, 82, 0.12) 0%,
+      transparent 70%
+    );
+}
+
+/* Left read panel + soft photo edge (image on the right) */
+.hero-panel-remainder {
+  background: linear-gradient(
+    90deg,
+    #070d16 0%,
+    #070d16 36%,
+    rgba(7, 13, 22, 0.92) 44%,
+    rgba(7, 13, 22, 0.45) 52%,
+    rgba(7, 13, 22, 0.12) 60%,
+    transparent 68%
+  );
+}
+
+/* Soft mask — keep most of the photo fully sharp */
+.hero-media-feather {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/*
+ * Soft photo-edge shadow — same feel as Certifications section.
+ */
+.hero-image-edge-shadow {
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #070d16 0%,
+    rgba(7, 13, 22, 0.75) 40%,
+    rgba(7, 13, 22, 0.28) 52%,
+    transparent 64%
+  );
+}
+
+/* Soften hard top/bottom edges of the hero background photo — below 1320px only */
+.hero-bg-fade-top,
+.hero-bg-fade-bottom {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+}
+
+.hero-bg-fade-top {
+  top: 0;
+  height: clamp(72px, 16%, 140px);
+  background: linear-gradient(
+    180deg,
+    #070d16 0%,
+    rgba(7, 13, 22, 0.88) 45%,
+    rgba(7, 13, 22, 0.35) 78%,
+    transparent 100%
+  );
+}
+
+.hero-bg-fade-bottom {
+  bottom: 0;
+  height: clamp(80px, 20%, 160px);
+  background: linear-gradient(
+    0deg,
+    #070d16 0%,
+    rgba(7, 13, 22, 0.9) 48%,
+    rgba(7, 13, 22, 0.38) 80%,
+    transparent 100%
+  );
+}
+
+@media (min-width: 1319px) {
+  .hero-bg-fade-top,
+  .hero-bg-fade-bottom {
+    display: none;
+  }
+}
+
+/* Certifications photo — soft left + right edge blend into section bg */
+.certifications-image-edge-shadow {
+  background:
+    linear-gradient(
+      90deg,
+      #0a1118 0%,
+      rgba(10, 17, 24, 0.55) 6%,
+      rgba(10, 17, 24, 0.18) 14%,
+      transparent 26%
+    ),
+    linear-gradient(
+      270deg,
+      #0a1118 0%,
+      rgba(10, 17, 24, 0.7) 5%,
+      rgba(10, 17, 24, 0.28) 14%,
+      transparent 28%
+    );
+}
+
+@media (max-width: 1023px) {
+  .hero-overlay-luxury {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(5, 12, 10, 0.45) 0%,
+        rgba(5, 12, 10, 0.28) 40%,
+        rgba(5, 12, 10, 0.72) 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(5, 12, 10, 0.35) 0%,
+        rgba(5, 12, 10, 0.12) 100%
+      );
+  }
+
+  .hero-overlay-home {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(5, 12, 10, 0.68) 0%,
+        rgba(5, 12, 10, 0.35) 38%,
+        rgba(5, 12, 10, 0.08) 62%,
+        transparent 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(5, 12, 10, 0.22) 0%,
+        transparent 35%,
+        rgba(5, 12, 10, 0.42) 100%
+      );
+  }
+
+  .hero-overlay-luxury-right {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(5, 12, 10, 0.55) 0%,
+        rgba(5, 12, 10, 0.42) 40%,
+        rgba(5, 12, 10, 0.78) 100%
+      ),
+      linear-gradient(
+        270deg,
+        rgba(5, 12, 10, 0.72) 0%,
+        rgba(5, 12, 10, 0.35) 100%
+      ),
+      radial-gradient(
+        ellipse 70% 50% at 70% 40%,
+        rgba(43, 191, 82, 0.12) 0%,
+        transparent 65%
+      );
+  }
+}
+
+.hero-grain {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.02;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+@keyframes hero-kenburns {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-kenburns {
+  animation: hero-kenburns 18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-kenburns {
+    animation: none;
+  }
+
+  .btn-luxury-primary:hover,
+  .btn-luxury-ghost:hover,
+  .btn-signal:hover {
+    transform: none;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-marquee-luxury {
+  animation: marquee 55s linear infinite;
+}
+
+.partner-marquee:hover .animate-marquee-luxury {
+  animation-play-state: paused;
+}
+
+.partner-logo {
+  opacity: 0.72;
+  transition:
+    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.partner-marquee:hover .partner-logo {
+  opacity: 0.45;
+}
+
+.partner-marquee li:hover .partner-logo {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+@keyframes marquee-fast {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-fast {
+  animation: marquee-fast 28s linear infinite;
+}
